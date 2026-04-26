@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 战术面板</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">7/8人制足球</p>
+        <h1>AI 战术面板</h1>
+      </div>
+      <nav class="topbar-actions">
+        <a class="button button-secondary" href="import.html">球队与球员池</a>
+        <a class="button" href="login.html">登录入口</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="tactic-bar">
+        <label class="tactic-bar-item team-picker">
+          <span>球队</span>
+          <select id="team-select"></select>
+        </label>
+
+        <label class="tactic-bar-item">
+          <span>比赛制式</span>
+          <select id="format">
+            <option value="7">7人制</option>
+            <option value="8" selected>8人制</option>
+          </select>
+        </label>
+
+        <label class="tactic-bar-item">
+          <span>风格偏好</span>
+          <select id="style">
+            <option value="auto" selected>暂无 / 自动推荐</option>
+            <option value="balanced">平衡</option>
+            <option value="press">高压逼抢</option>
+            <option value="counter">防守反击</option>
+            <option value="possession">稳控传导</option>
+          </select>
+        </label>
+
+        <button id="generate" class="button button-primary tactic-generate" type="button">生成战术</button>
+        <div id="team-status" class="tactic-status">请选择球队后生成战术。</div>
+      </section>
+
+      <section class="workspace">
+        <div id="summary" class="summary-strip empty-state">选择球队后，这里会显示推荐阵型、风格和战术摘要。</div>
+
+        <section class="dashboard-card">
+          <div class="dashboard-head">
+            <div>
+              <p class="section-kicker">最终图示</p>
+              <h2>战术规划面板</h2>
+            </div>
+            <div class="planner-toolbar">
+              <div class="planner-tag">战术 1</div>
+              <div id="planner-style" class="planner-select">风格：待生成</div>
+              <div id="planner-mentality" class="planner-select">心态：待生成</div>
+              <div id="planner-shape" class="planner-select">阵型：待生成</div>
+            </div>
+          </div>
+
+          <div class="tab-strip">
+            <span class="tab-pill active">混合统计</span>
+            <span class="tab-pill">持球阶段</span>
+            <span class="tab-pill">无球阶段</span>
+            <span class="tab-pill">都包括</span>
+          </div>
+
+          <div class="planner-grid">
+            <article class="board-panel">
+              <div class="board-title">持球阶段</div>
+              <div id="pitch-in-possession" class="fm-pitch empty-state">生成后显示站位图</div>
+            </article>
+
+            <article class="board-panel">
+              <div class="board-title">无球阶段</div>
+              <div id="pitch-out-possession" class="fm-pitch empty-state">生成后显示站位图</div>
+            </article>
+
+            <aside class="squad-panel">
+              <div class="board-title">位置分配与球员列表</div>
+              <div id="squad-output" class="squad-list empty-state">生成后显示位置安排</div>
+            </aside>
+          </div>
+
+          <div class="bench-panel">
+            <div class="board-title">替补球员</div>
+            <div id="bench-output" class="bench-grid empty-state">生成后显示替补顺序</div>
+          </div>
+        </section>
+
+        <div class="results-grid">
+          <article class="result-card">
+            <h3>首发与风格建议</h3>
+            <div id="lineup-output" class="result-body empty-state">暂无内容</div>
+          </article>
+          <article class="result-card">
+            <h3>基础战术</h3>
+            <div id="tactic-output" class="result-body empty-state">暂无内容</div>
+          </article>
+          <article class="result-card">
+            <h3>比赛阶段建议</h3>
+            <div id="phase-output" class="result-body empty-state">暂无内容</div>
+          </article>
+          <article class="result-card">
+            <h3>AI 接入建议</h3>
+            <div id="ai-output" class="result-body empty-state">暂无内容</div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

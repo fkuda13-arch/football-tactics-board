@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>球队与球员池</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">球队管理</p>
+        <h1>球队与球员池</h1>
+      </div>
+      <nav class="topbar-actions">
+        <a class="button button-secondary" href="index.html">返回战术面板</a>
+        <a class="button" href="login.html">登录入口</a>
+      </nav>
+    </header>
+
+    <main class="manage-layout">
+      <aside class="side-panel">
+        <section class="panel-block">
+          <div class="section-head compact">
+            <div>
+              <p class="section-kicker">球队</p>
+              <h2>选择 / 新建球队</h2>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>当前球队</span>
+            <select id="team-select"></select>
+          </label>
+
+          <label class="field">
+            <span>新球队名称</span>
+            <input id="team-name" type="text" placeholder="例如：周日晚场">
+          </label>
+
+          <div class="inline-actions">
+            <button id="new-team" class="button" type="button">新建球队</button>
+            <button id="save-team" class="button button-primary" type="button">保存球队</button>
+          </div>
+
+          <div id="manage-status" class="status-line">球队会保存到浏览器本地，后期可接登录账号。</div>
+        </section>
+
+        <section class="panel-block">
+          <div class="section-head compact">
+            <div>
+              <p class="section-kicker">导入</p>
+              <h2>CSV / JSON</h2>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>上传 CSV 或 JSON</span>
+            <input id="file-import" type="file" accept=".csv,.json,application/json,text/csv">
+          </label>
+
+          <label class="field">
+            <span>粘贴名单</span>
+            <textarea id="bulk-input" placeholder="name,primaryPosition,secondaryPosition,fitness,defense,passing,dribble,finishing,traits,notes"></textarea>
+          </label>
+
+          <div class="inline-actions">
+            <button id="import-text" class="button button-secondary" type="button">导入文本</button>
+            <button id="export-json" class="button" type="button">导出 JSON</button>
+          </div>
+        </section>
+
+        <section class="panel-block">
+          <div class="section-head compact">
+            <div>
+              <p class="section-kicker">图片识别</p>
+              <h2>截图 / 表格照片</h2>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>上传图片</span>
+            <input id="image-import" type="file" accept="image/*">
+          </label>
+
+          <div id="image-preview" class="image-preview empty-state">暂无图片</div>
+
+          <div class="inline-actions">
+            <button id="recognize-image" class="button button-secondary" type="button">识别图片文字</button>
+            <button id="import-ocr-text" class="button" type="button">导入识别结果</button>
+          </div>
+
+          <label class="field">
+            <span>识别结果</span>
+            <textarea id="ocr-output" placeholder="识别后的文字会出现在这里，也可以手动修正后再导入。"></textarea>
+          </label>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <section class="dashboard-card">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">球员池</p>
+              <h2>维护当前球队球员</h2>
+            </div>
+            <button id="add-player" class="button button-primary" type="button">新增球员</button>
+          </div>
+
+          <div id="players" class="players-list"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <template id="player-template">
+    <article class="player-card">
+      <div class="player-grid">
+        <label class="field">
+          <span>姓名</span>
+          <input data-key="name" type="text" placeholder="姓名">
+        </label>
+        <label class="field">
+          <span>主位置</span>
+          <select data-key="primaryPosition">
+            <option value="GK">门将</option>
+            <option value="CB">中后卫</option>
+            <option value="FB">边后卫</option>
+            <option value="DM">后腰</option>
+            <option value="CM">中场</option>
+            <option value="AM">前腰</option>
+            <option value="W">边路</option>
+            <option value="ST">前锋</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>次位置</span>
+          <div class="position-selector" data-role="secondary-selector"></div>
+          <input data-key="secondaryPosition" type="hidden">
+        </label>
+      </div>
+
+      <label class="field">
+        <span>特点 / 能力标签</span>
+        <div class="role-selector" data-role="role-selector"></div>
+        <input data-key="role" type="hidden">
+        <div class="trait-selector" data-role="trait-selector"></div>
+        <div class="ability-summary" data-role="ability-summary">未选择能力标签时，默认按普通球员计算。</div>
+        <input data-key="traits" type="hidden">
+        <input data-key="fitness" type="hidden" value="5">
+        <input data-key="defense" type="hidden" value="5">
+        <input data-key="passing" type="hidden" value="5">
+        <input data-key="dribble" type="hidden" value="5">
+        <input data-key="finishing" type="hidden" value="5">
+      </label>
+
+      <label class="field">
+        <span>优势 / 劣势</span>
+        <input data-key="notes" type="text" placeholder="备注">
+      </label>
+
+      <button class="button button-danger remove-player" type="button">删除球员</button>
+    </article>
+  </template>
+
+  <script src="import.js"></script>
+</body>
+</html>
